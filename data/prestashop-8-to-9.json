@@ -943,6 +943,30 @@
   ],
   "hooks_removed": [
     {
+      "hook": "actionAdminActivateAfter",
+      "called_in_old_version": [
+        "src/PrestaShopBundle/Controller/Admin/ProductController.php"
+      ]
+    },
+    {
+      "hook": "actionAdminActivateBefore",
+      "called_in_old_version": [
+        "src/PrestaShopBundle/Controller/Admin/ProductController.php"
+      ]
+    },
+    {
+      "hook": "actionAdminDeactivateAfter",
+      "called_in_old_version": [
+        "src/PrestaShopBundle/Controller/Admin/ProductController.php"
+      ]
+    },
+    {
+      "hook": "actionAdminDeactivateBefore",
+      "called_in_old_version": [
+        "src/PrestaShopBundle/Controller/Admin/ProductController.php"
+      ]
+    },
+    {
       "hook": "actionAdminLoginControllerBefore",
       "called_in_old_version": [
         "controllers/admin/AdminLoginController.php"
@@ -1051,6 +1075,18 @@
       ]
     },
     {
+      "hook": "actionAdminSortAfter",
+      "called_in_old_version": [
+        "src/PrestaShopBundle/Controller/Admin/ProductController.php"
+      ]
+    },
+    {
+      "hook": "actionAdminSortBefore",
+      "called_in_old_version": [
+        "src/PrestaShopBundle/Controller/Admin/ProductController.php"
+      ]
+    },
+    {
       "hook": "actionAjaxDieBefore",
       "called_in_old_version": [
         "classes/controller/Controller.php"
@@ -1087,28 +1123,18 @@
       "called_in_old_version": [
         "src/Adapter/Product/AdminProductDataUpdater.php"
       ]
+    },
+    {
+      "hook": "legacy_block_kpi",
+      "called_in_old_version": [
+        "src/PrestaShopBundle/Resources/views/Admin/Product/CatalogPage/catalog.html.twig"
+      ]
     }
   ],
   "hooks_unlisted_but_still_fired": [
     {
-      "hook": "actionAdminActivateAfter",
-      "reason": "built at run time by AdminController"
-    },
-    {
-      "hook": "actionAdminActivateBefore",
-      "reason": "built at run time by AdminController"
-    },
-    {
       "hook": "actionAdminAdminWebserviceControllerPostProcessBefore",
       "reason": "called through a constant or variable"
-    },
-    {
-      "hook": "actionAdminDeactivateAfter",
-      "reason": "built at run time by AdminController"
-    },
-    {
-      "hook": "actionAdminDeactivateBefore",
-      "reason": "built at run time by AdminController"
     },
     {
       "hook": "actionAdminDeleteAfter",
@@ -1139,20 +1165,8 @@
       "reason": "called through a constant or variable"
     },
     {
-      "hook": "actionAdminSortAfter",
-      "reason": "built at run time by AdminController"
-    },
-    {
-      "hook": "actionAdminSortBefore",
-      "reason": "built at run time by AdminController"
-    },
-    {
       "hook": "actionObjectAttributeGroupAddBefore",
       "reason": "built at run time by ObjectModel"
-    },
-    {
-      "hook": "legacy_block_kpi",
-      "reason": "called through a constant or variable"
     }
   ],
   "methods_removed": [

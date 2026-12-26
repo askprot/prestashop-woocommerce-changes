@@ -2,8 +2,12 @@
 
 Generated from the code of both versions; see the [README](README.md) for how to read it.
 
-## Hooks removed (26)
+## Hooks removed (33)
 
+- `actionAdminActivateAfter`
+- `actionAdminActivateBefore`
+- `actionAdminDeactivateAfter`
+- `actionAdminDeactivateBefore`
 - `actionAdminLoginControllerBefore`
 - `actionAdminLoginControllerForgotAfter`
 - `actionAdminLoginControllerForgotBefore`
@@ -22,6 +26,8 @@ Generated from the code of both versions; see the [README](README.md) for how to
 - `actionAdminProductsControllerSortBefore`
 - `actionAdminProductsListingFieldsModifier`
 - `actionAdminProductsListingResultsModifier`
+- `actionAdminSortAfter`
+- `actionAdminSortBefore`
 - `actionAjaxDieBefore`
 - `actionBeforeDisableMobileModule`
 - `actionBeforeEnableMobileModule`
@@ -30,16 +36,13 @@ Generated from the code of both versions; see the [README](README.md) for how to
 - `actionObjectSpecificPriceCoreDeleteAfter`
 - `actionObjectSpecificPriceCoreUpdateAfter`
 - `actionProductActivation`
+- `legacy_block_kpi`
 
-## Hooks no longer listed, but still fired (16)
+## Hooks no longer listed, but still fired (9)
 
 These names left the hook list or the literal calls, but a module that uses them keeps working.
 
-- `actionAdminActivateAfter`: built at run time by AdminController
-- `actionAdminActivateBefore`: built at run time by AdminController
 - `actionAdminAdminWebserviceControllerPostProcessBefore`: called through a constant or variable
-- `actionAdminDeactivateAfter`: built at run time by AdminController
-- `actionAdminDeactivateBefore`: built at run time by AdminController
 - `actionAdminDeleteAfter`: built at run time by AdminController
 - `actionAdminDeleteBefore`: built at run time by AdminController
 - `actionAdminGroupsControllerSaveAfter`: built at run time by AdminController
@@ -47,10 +50,7 @@ These names left the hook list or the literal calls, but a module that uses them
 - `actionAdminMaintenanceControllerPostProcessBefore`: called through a constant or variable
 - `actionAdminPreferencesControllerPostProcessBefore`: called through a constant or variable
 - `actionAdminShopParametersProductPreferencesControllerPostProcessBefore`: called through a constant or variable
-- `actionAdminSortAfter`: built at run time by AdminController
-- `actionAdminSortBefore`: built at run time by AdminController
 - `actionObjectAttributeGroupAddBefore`: built at run time by ObjectModel
-- `legacy_block_kpi`: called through a constant or variable
 
 ## Public methods removed (71)
 

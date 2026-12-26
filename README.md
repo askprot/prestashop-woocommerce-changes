@@ -26,7 +26,7 @@ It needs PHP 7.1 or newer and nothing else. It only compares names and never run
 ## How to read the lists
 
 - **Hooks removed**: the name is gone from the hook list and from the core code of the new version.
-- **Hooks no longer listed, but still fired**: PrestaShop builds many hook names at run time, for example `actionObject` + class + `UpdateAfter`. A plain comparison of two versions calls these removed. They are not, so they have their own section.
+- **Hooks no longer listed, but still fired**: PrestaShop builds many hook names at run time, for example `actionObject` + class + `UpdateAfter`. A plain comparison of two versions calls these removed. They are not, so they have their own section. A name counts as still fired only if the new version has code that can fire it.
 - **Methods**: public methods of about 50 PrestaShop core classes that modules use most (`Product`, `Order`, `Cart`, `Tools`…), not of every class. For WooCommerce, public and protected methods of the classes plugins use.
 - **Method signatures changed** (PrestaShop only): a different number of parameters, or static against not static. Changed types are not listed.
 - **Tables and columns**: of a fresh installation, without the prefix. Tables of the modules shipped with PrestaShop are left out.
