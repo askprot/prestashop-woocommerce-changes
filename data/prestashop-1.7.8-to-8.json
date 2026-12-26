@@ -1,0 +1,1257 @@
+{
+  "id": "prestashop-1.7.8-to-8",
+  "platform": "prestashop",
+  "from": "1.7.8.11",
+  "to": "8.2.8",
+  "hooks_added": [
+    {
+      "hook": "actionAdminBreadcrumbModifier",
+      "listed_only": false
+    },
+    {
+      "hook": "actionAdminMenuTabsModifier",
+      "listed_only": false
+    },
+    {
+      "hook": "actionAdminSecurityControllerPostProcessBefore",
+      "listed_only": false
+    },
+    {
+      "hook": "actionAdminSecurityControllerPostProcessGeneralBefore",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateAttributeFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateAttributeGroupFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateCartSummaryFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateCategoryTreeSelectorFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateCombinationListFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateCountryFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateCreateProductFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateOrderReturnFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateProductImageFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateProductShopsFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateSearchEngineFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateStateFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterCreateTaxRulesGroupFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterLoadRoutes",
+      "listed_only": false
+    },
+    {
+      "hook": "actionAfterUpdateAttributeFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateAttributeGroupFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateCategoryTreeSelectorFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateCombinationListFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateCountryFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateCreateProductFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateOrderReturnFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateProductShopsFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateSearchEngineFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateStateFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAfterUpdateTaxRulesGroupFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAttachmentFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAttachmentFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAttributeFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAttributeFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAttributeGroupFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionAttributeGroupFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateCartSummaryFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateCategoryTreeSelectorFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateCombinationListFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateCountryFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateCreateProductFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateOrderReturnFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateProductImageFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateProductShopsFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateSearchEngineFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateStateFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeCreateTaxRulesGroupFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeDisableMobileModule",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeDisableModule",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeEnableMobileModule",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeEnableModule",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeInstallModule",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforePostInstallModule",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeResetModule",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUninstallModule",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateCategoryTreeSelectorFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateCombinationListFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateCountryFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateCreateProductFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateOrderReturnFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateProductImageFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateProductShopsFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateSearchEngineFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateStateFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpdateTaxRulesGroupFormHandler",
+      "listed_only": true
+    },
+    {
+      "hook": "actionBeforeUpgradeModule",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCatalogPriceRuleFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCatalogPriceRuleFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCategoryFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCategoryFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCategoryTreeSelectorFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCategoryTreeSelectorFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCategoryTreeSelectorFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCmsPageCategoryFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCmsPageCategoryFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCmsPageFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCmsPageFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCombinationListFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCombinationListFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCombinationListFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionContactFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionContactFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCountryFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCountryFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCountryFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCountryGridDataModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCountryGridDefinitionModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCountryGridFilterFormModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCountryGridPresenterModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCountryGridQueryBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCreateProductFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCreateProductFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCreateProductFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCurrencyFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCurrencyFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCustomerFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCustomerFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCustomerThreadGridDataModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCustomerThreadGridDefinitionModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCustomerThreadGridFilterFormModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCustomerThreadGridPresenterModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionCustomerThreadGridQueryBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionDuplicateCartData",
+      "listed_only": false
+    },
+    {
+      "hook": "actionEmployeeFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionEmployeeFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionFacetedSearchCacheKeyGeneration",
+      "listed_only": false
+    },
+    {
+      "hook": "actionFacetedSearchFilters",
+      "listed_only": false
+    },
+    {
+      "hook": "actionFacetedSearchSetSupportedControllers",
+      "listed_only": false
+    },
+    {
+      "hook": "actionFeatureFlagBetaForm",
+      "listed_only": true
+    },
+    {
+      "hook": "actionFeatureFlagBetaSave",
+      "listed_only": true
+    },
+    {
+      "hook": "actionFeatureFlagStableForm",
+      "listed_only": true
+    },
+    {
+      "hook": "actionFeatureFlagStableSave",
+      "listed_only": true
+    },
+    {
+      "hook": "actionFeatureFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionFeatureFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionFilterDeliveryOptionList",
+      "listed_only": false
+    },
+    {
+      "hook": "actionFrontControllerSetVariablesBefore",
+      "listed_only": false
+    },
+    {
+      "hook": "actionGenerateDocumentReference",
+      "listed_only": false
+    },
+    {
+      "hook": "actionGetAdminToolbarButtons",
+      "listed_only": false
+    },
+    {
+      "hook": "actionGetAlternativeSearchPanels",
+      "listed_only": false
+    },
+    {
+      "hook": "actionLanguageFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionLanguageFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionLanguageLinkParameters",
+      "listed_only": false
+    },
+    {
+      "hook": "actionListModules",
+      "listed_only": true
+    },
+    {
+      "hook": "actionLoggerLogMessage",
+      "listed_only": false
+    },
+    {
+      "hook": "actionManufacturerFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionManufacturerFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionMetaFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionMetaFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionModifyFrontendSitemap",
+      "listed_only": false
+    },
+    {
+      "hook": "actionModuleMailAlertSendCustomer",
+      "listed_only": false
+    },
+    {
+      "hook": "actionObjectDuplicateAfter",
+      "listed_only": false
+    },
+    {
+      "hook": "actionObjectSpecificPriceCoreAddAfter",
+      "listed_only": true
+    },
+    {
+      "hook": "actionObjectSpecificPriceCoreDeleteAfter",
+      "listed_only": true
+    },
+    {
+      "hook": "actionObjectSpecificPriceCoreUpdateAfter",
+      "listed_only": true
+    },
+    {
+      "hook": "actionOrderHasBeenDelivered",
+      "listed_only": false
+    },
+    {
+      "hook": "actionOrderHasBeenShipped",
+      "listed_only": false
+    },
+    {
+      "hook": "actionOrderMessageFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionOrderMessageFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionOrderReturnFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionOrderReturnFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionOrderReturnFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionOrderReturnStateFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionOrderReturnStateFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionOrderStateFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionOrderStateFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionPaymentModuleProductVarTplAfter",
+      "listed_only": false
+    },
+    {
+      "hook": "actionPresentPaymentOptions",
+      "listed_only": false
+    },
+    {
+      "hook": "actionProductGetAttributesGroupsAfter",
+      "listed_only": false
+    },
+    {
+      "hook": "actionProductGetAttributesGroupsBefore",
+      "listed_only": false
+    },
+    {
+      "hook": "actionProductGridDataModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductGridDefinitionModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductGridFilterFormModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductGridPresenterModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductGridQueryBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductImageFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductImageFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductImageFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductPriceCalculation",
+      "listed_only": false
+    },
+    {
+      "hook": "actionProductShopsFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductShopsFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProductShopsFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProfileFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionProfileFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionRootCategoryFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionRootCategoryFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSearchEngineFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSearchEngineFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSearchEngineFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSearchEngineGridDataModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSearchEngineGridDefinitionModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSearchEngineGridFilterFormModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSearchEngineGridPresenterModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSearchEngineGridQueryBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecurityPageGeneralForm",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecurityPageGeneralSave",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecurityPagePasswordPolicyForm",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecurityPagePasswordPolicySave",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionCustomerGridDataModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionCustomerGridDefinitionModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionCustomerGridFilterFormModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionCustomerGridPresenterModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionCustomerGridQueryBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionEmployeeGridDataModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionEmployeeGridDefinitionModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionEmployeeGridFilterFormModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionEmployeeGridPresenterModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSecuritySessionEmployeeGridQueryBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSqlRequestFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionSqlRequestFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionStateFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionStateFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionStateFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionStateGridDataModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionStateGridDefinitionModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionStateGridFilterFormModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionStateGridPresenterModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionStateGridQueryBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTaxFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTaxFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTaxRulesGroupFormBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTaxRulesGroupFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTaxRulesGroupFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTitleGridDataModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTitleGridDefinitionModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTitleGridFilterFormModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTitleGridPresenterModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionTitleGridQueryBuilderModifier",
+      "listed_only": true
+    },
+    {
+      "hook": "actionValidateOrderAfter",
+      "listed_only": false
+    },
+    {
+      "hook": "actionWebserviceKeyFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionWebserviceKeyFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionZoneFormDataProviderData",
+      "listed_only": true
+    },
+    {
+      "hook": "actionZoneFormDataProviderDefaultData",
+      "listed_only": true
+    },
+    {
+      "hook": "adaptImageLink",
+      "listed_only": false
+    },
+    {
+      "hook": "dashboardZoneThree",
+      "listed_only": false
+    },
+    {
+      "hook": "displayAddressSelectorBottom",
+      "listed_only": false
+    },
+    {
+      "hook": "displayAdminThemesListAfter",
+      "listed_only": false
+    },
+    {
+      "hook": "displayBackOfficeEmployeeMenu",
+      "listed_only": false
+    },
+    {
+      "hook": "displayCartExtraProductInfo",
+      "listed_only": true
+    },
+    {
+      "hook": "displayCheckoutBeforeConfirmation",
+      "listed_only": false
+    },
+    {
+      "hook": "displayCustomerAccountTop",
+      "listed_only": true
+    },
+    {
+      "hook": "displayEmptyModuleCategoryExtraMessage",
+      "listed_only": false
+    },
+    {
+      "hook": "displayModuleConfigureExtraButtons",
+      "listed_only": true
+    },
+    {
+      "hook": "overrideImageLink",
+      "listed_only": false
+    }
+  ],
+  "hooks_removed": [
+    {
+      "hook": "actionBeforeCartUpdateQty",
+      "called_in_old_version": [
+        "classes/Cart.php"
+      ]
+    },
+    {
+      "hook": "actionGetOrderShipments",
+      "called_in_old_version": []
+    },
+    {
+      "hook": "createAccount",
+      "called_in_old_version": []
+    },
+    {
+      "hook": "displayAdminOrderLeft",
+      "called_in_old_version": []
+    },
+    {
+      "hook": "DisplayOverrideTemplate",
+      "called_in_old_version": [
+        "classes/controller/FrontController.php"
+      ]
+    }
+  ],
+  "hooks_unlisted_but_still_fired": [
+    {
+      "hook": "actionObjectEmployeeUpdateAfter",
+      "reason": "built at run time by ObjectModel"
+    },
+    {
+      "hook": "actionObjectOrderCarrierUpdateAfter",
+      "reason": "built at run time by ObjectModel"
+    },
+    {
+      "hook": "actionObjectOrderPaymentAddAfter",
+      "reason": "built at run time by ObjectModel"
+    },
+    {
+      "hook": "actionObjectOrderPaymentUpdateAfter",
+      "reason": "built at run time by ObjectModel"
+    },
+    {
+      "hook": "actionObjectShopAddAfter",
+      "reason": "built at run time by ObjectModel"
+    },
+    {
+      "hook": "actionObjectShopDeleteAfter",
+      "reason": "built at run time by ObjectModel"
+    },
+    {
+      "hook": "actionObjectShopUrlUpdateAfter",
+      "reason": "built at run time by ObjectModel"
+    }
+  ],
+  "methods_removed": [
+    "AdminController::renderModulesList",
+    "AdminController::setDeprecatedMedia",
+    "Carrier::getCarrierNameFromShopName",
+    "Cart::addExtraCarriers",
+    "Cart::checkDiscountValidity",
+    "Cart::deletePictureToProduct",
+    "Cart::getOrderShippingCost",
+    "Cart::getTaxesAverageUsed",
+    "Cart::replaceZeroByShopName",
+    "CartRule::checkProductRestrictions",
+    "Category::getCategoryInformations",
+    "Category::getShopID",
+    "Category::getUrlRewriteInformations",
+    "Combination::loadStockData",
+    "Configuration::getInt",
+    "FrontController::addMedia",
+    "FrontController::removeMedia",
+    "Hook::getHookAliasList",
+    "Hook::getRetroHookName",
+    "Language::installEmailsLanguagePack",
+    "Language::recurseDeleteDir",
+    "Media::getJqueryPath",
+    "Module::checkModuleFromAddonsApi",
+    "Module::deleteTrustedXmlCache",
+    "Module::generateTrustedXml",
+    "Module::isModuleTrusted",
+    "OrderHistory::getLastOrderState",
+    "Product::addAttributeCombinaison",
+    "Product::addAttributeCombinationMultiple",
+    "Product::addProductAttributeMultiple",
+    "Product::deleteAttributeCombinaison",
+    "Product::deleteAttributesImpacts",
+    "Product::getAttributeCombinaisons",
+    "Product::getAttributesImpacts",
+    "Product::getIdProductAttributesByIdAttributes",
+    "Product::reinjectQuantities",
+    "Product::updateQuantity",
+    "Shop::getTheme",
+    "Tax::getProductTaxRateViaRules",
+    "TaxRulesGroup::getTaxes",
+    "TaxRulesGroup::getTaxesRate",
+    "Tools::addonsRequest",
+    "Tools::array_replace",
+    "Tools::display404Error",
+    "Tools::getCldr",
+    "Tools::getSafeModeStatus",
+    "Tools::jsonDecode",
+    "Tools::jsonEncode",
+    "Translate::getGenericAdminTranslation",
+    "Validate::isPasswd"
+  ],
+  "methods_moved": [
+    {
+      "method": "Attribute::__construct",
+      "now": "ProductAttribute::__construct"
+    },
+    {
+      "method": "Attribute::add",
+      "now": "ProductAttribute::add"
+    },
+    {
+      "method": "Attribute::checkAttributeQty",
+      "now": "ProductAttribute::checkAttributeQty"
+    },
+    {
+      "method": "Attribute::cleanPositions",
+      "now": "ProductAttribute::cleanPositions"
+    },
+    {
+      "method": "Attribute::delete",
+      "now": "ProductAttribute::delete"
+    },
+    {
+      "method": "Attribute::getAttributeMinimalQty",
+      "now": "ProductAttribute::getAttributeMinimalQty"
+    },
+    {
+      "method": "Attribute::getAttributes",
+      "now": "ProductAttribute::getAttributes"
+    },
+    {
+      "method": "Attribute::getHigherPosition",
+      "now": "ProductAttribute::getHigherPosition"
+    },
+    {
+      "method": "Attribute::isAttribute",
+      "now": "ProductAttribute::isAttribute"
+    },
+    {
+      "method": "Attribute::isColorAttribute",
+      "now": "ProductAttribute::isColorAttribute"
+    },
+    {
+      "method": "Attribute::update",
+      "now": "ProductAttribute::update"
+    },
+    {
+      "method": "Attribute::updatePosition",
+      "now": "ProductAttribute::updatePosition"
+    },
+    {
+      "method": "Category::toggleStatus",
+      "now": "ObjectModel::toggleStatus"
+    },
+    {
+      "method": "Combination::__construct",
+      "now": "ObjectModel::__construct"
+    },
+    {
+      "method": "Tax::toggleStatus",
+      "now": "ObjectModel::toggleStatus"
+    }
+  ],
+  "methods_deprecated": [
+    "Configuration::clearConfigurationCacheForTesting",
+    "Customer::validateController",
+    "FrontController::addColorsToProductList",
+    "Product::getColorsListCacheId",
+    "SpecificPrice::setPriorities",
+    "Tools::arrayReplaceRecursive",
+    "Tools::clearColorListCache",
+    "Tools::getBrightness",
+    "Tools::getBytes",
+    "Tools::getDescriptionClean",
+    "Tools::isBright",
+    "Tools::link_rewrite",
+    "Tools::redirectLink",
+    "Tools::safePostVars",
+    "Tools::stripslashes",
+    "Translate::getAdminTranslation",
+    "Validate::isAnything",
+    "Validate::isIp2Long",
+    "Validate::isPasswdAdmin",
+    "Validate::isPlaintextPassword"
+  ],
+  "method_signatures_changed": [
+    {
+      "method": "Customer::searchByName",
+      "before": "static searchByName($query, $limit = null)",
+      "after": "static searchByName($query, $limit = null, ?ShopConstraint $shopConstraint = null)"
+    },
+    {
+      "method": "Image::__construct",
+      "before": "__construct($id = null, $idLang = null)",
+      "after": "__construct($id = null, $idLang = null, $id_shop = null, $translator = null)"
+    },
+    {
+      "method": "Link::getCatImageLink",
+      "before": "getCatImageLink($name, $idCategory, $type = null)",
+      "after": "getCatImageLink($name, $idCategory, $type = null, string $extension = 'jpg')"
+    },
+    {
+      "method": "Link::getImageLink",
+      "before": "getImageLink($name, $ids, $type = null)",
+      "after": "getImageLink($name, $ids, $type = null, string $extension = 'jpg')"
+    },
+    {
+      "method": "Link::getManufacturerImageLink",
+      "before": "getManufacturerImageLink($idManufacturer, $type = null)",
+      "after": "getManufacturerImageLink($idManufacturer, $type = null, string $extension = 'jpg')"
+    },
+    {
+      "method": "Link::getStoreImageLink",
+      "before": "getStoreImageLink($name, $idStore, $type = null)",
+      "after": "getStoreImageLink($name, $idStore, $type = null, string $extension = 'jpg')"
+    },
+    {
+      "method": "Link::getSupplierImageLink",
+      "before": "getSupplierImageLink($idSupplier, $type = null)",
+      "after": "getSupplierImageLink($idSupplier, $type = null, string $extension = 'jpg')"
+    },
+    {
+      "method": "Mail::sendMailTest",
+      "before": "static sendMailTest( $smtpChecked, $smtpServer, $content, $subject, $type, $to, $from, $smtpLogin, $smtpPassword, $smtpPort, $smtpEncryption )",
+      "after": "static sendMailTest( $smtpChecked, $smtpServer, $content, $subject, $type, $to, $from, $smtpLogin, $smtpPassword, $smtpPort, $smtpEncryption, bool $dkimEnable = false, string $dkimKey = '', string $dkimDomain = '', string $dkimSelector = '' )"
+    },
+    {
+      "method": "Module::getModulesOnDisk",
+      "before": "static getModulesOnDisk($use_config = false, $logged_on_addons = false, $id_employee = false)",
+      "after": "static getModulesOnDisk($use_config = false, $id_employee = false)"
+    },
+    {
+      "method": "Order::addOrderPayment",
+      "before": "addOrderPayment($amount_paid, $payment_method = null, $payment_transaction_id = null, $currency = null, $date = null, $order_invoice = null)",
+      "after": "addOrderPayment( $amount_paid, $payment_method = null, $payment_transaction_id = null, $currency = null, $date = null, $order_invoice = null, int $id_employee = null )"
+    },
+    {
+      "method": "Product::addAttribute",
+      "before": "addAttribute( $price, $weight, $unit_impact, $ecotax, $id_images, $reference, $ean13, $default, $location = null, $upc = null, $minimal_quantity = 1, array $id_shop_list = [], $available_date = null, $quantity = 0, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null )",
+      "after": "addAttribute( $price, $weight, $unit_impact, $ecotax, $id_images, $reference, $ean13, $default, $location = null, $upc = null, $minimal_quantity = 1, array $id_shop_list = [], $available_date = null, $quantity = 0, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null, $available_now = [], $available_later = [] )"
+    },
+    {
+      "method": "Product::addCombinationEntity",
+      "before": "addCombinationEntity( $wholesale_price, $price, $weight, $unit_impact, $ecotax, $quantity, $id_images, $reference, $id_supplier, $ean13, $default, $location = null, $upc = null, $minimal_quantity = 1, array $id_shop_list = [], $available_date = null, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null )",
+      "after": "addCombinationEntity( $wholesale_price, $price, $weight, $unit_impact, $ecotax, $quantity, $id_images, $reference, $id_supplier, $ean13, $default, $location = null, $upc = null, $minimal_quantity = 1, array $id_shop_list = [], $available_date = null, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null, $available_now = [], $available_later = [] )"
+    },
+    {
+      "method": "Product::getPriceFromOrder",
+      "before": "static getPriceFromOrder( int $orderId, int $productId, int $combinationId, bool $withTaxes, bool $useReduction, bool $withEcoTax ): ?float",
+      "after": "static getPriceFromOrder( int $orderId, int $productId, int $combinationId, bool $withTaxes, bool $useReduction, bool $withEcoTax, int $customizationId = 0 ): ?float"
+    },
+    {
+      "method": "Product::updateAttribute",
+      "before": "updateAttribute( $id_product_attribute, $wholesale_price, $price, $weight, $unit, $ecotax, $id_images, $reference, $ean13, $default, $location = null, $upc = null, $minimal_quantity = null, $available_date = null, $update_all_fields = true, array $id_shop_list = [], $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null )",
+      "after": "updateAttribute( $id_product_attribute, $wholesale_price, $price, $weight, $unit, $ecotax, $id_images, $reference, $ean13, $default, $location = null, $upc = null, $minimal_quantity = null, $available_date = null, $update_all_fields = true, array $id_shop_list = [], $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null, $available_now = null, $available_later = null )"
+    },
+    {
+      "method": "Product::updateProductAttribute",
+      "before": "updateProductAttribute( $id_product_attribute, $wholesale_price, $price, $weight, $unit, $ecotax, $id_images, $reference, $id_supplier, $ean13, $default, $location, $upc, $minimal_quantity, $available_date, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null )",
+      "after": "updateProductAttribute( $id_product_attribute, $wholesale_price, $price, $weight, $unit, $ecotax, $id_images, $reference, $id_supplier, $ean13, $default, $location, $upc, $minimal_quantity, $available_date, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null, $available_now = null, $available_later = null )"
+    },
+    {
+      "method": "SpecificPrice::duplicate",
+      "before": "duplicate($id_product = false)",
+      "after": "duplicate($id_product = false, array $combination_associations = []): bool"
+    },
+    {
+      "method": "Tools::displayDate",
+      "before": "static displayDate($date, $id_lang = null, $full = false, $separator = null)",
+      "after": "static displayDate($date, $full = false)"
+    }
+  ],
+  "methods_added": [
+    "CartRule::getAllCustomerCartRules",
+    "Category::getParentId",
+    "Category::resetStaticCache",
+    "Configuration::deleteById",
+    "Configuration::deleteFromGivenContext",
+    "Configuration::getIdByNameFromGivenContext",
+    "Configuration::resetStaticCache",
+    "Controller::isMultistoreEnabled",
+    "Currency::getDefaultCurrencyId",
+    "Customer::resetStaticCache",
+    "DbQuery::getQuery",
+    "FrontController::getCoreJsPublicPath",
+    "Hook::disableHooksForModule",
+    "Image::associateTo",
+    "Language::resetStaticCache",
+    "Module::hasShopAssociations",
+    "Module::postInstall",
+    "Module::resetStaticCache",
+    "ObjectModel::getShopId",
+    "Order::getShippingNumber",
+    "Product::deleteCarrierRestrictions",
+    "ProductAttribute::__construct",
+    "ProductAttribute::add",
+    "ProductAttribute::checkAttributeQty",
+    "ProductAttribute::cleanPositions",
+    "ProductAttribute::delete",
+    "ProductAttribute::getAttributeMinimalQty",
+    "ProductAttribute::getAttributes",
+    "ProductAttribute::getHigherPosition",
+    "ProductAttribute::isAttribute",
+    "ProductAttribute::isColorAttribute",
+    "ProductAttribute::update",
+    "ProductAttribute::updatePosition",
+    "Shop::resetStaticCache",
+    "SpecificPrice::resetStaticCache",
+    "Tab::resetTabCache",
+    "Tools::arrayInsertElementAfterKey",
+    "Tools::copyFromUntrustedSource",
+    "Tools::getCountryIsoCodeFromHeader",
+    "Tools::getCurrentUrl",
+    "Tools::isAllowedToBypassMaintenance",
+    "Tools::isCountryFromBrowserAvailable",
+    "Tools::isPublicIp",
+    "Tools::isUntrustedUrlSchemeAllowed",
+    "Tools::resolvePublicIps",
+    "Validate::isAcceptablePasswordLength",
+    "Validate::isAcceptablePasswordScore",
+    "Validate::isPositiveInt",
+    "Validate::isValidObjectClassName"
+  ],
+  "tables_added": [
+    "api_access",
+    "authorized_application",
+    "product_attribute_lang"
+  ],
+  "tables_removed": [
+    "attribute_impact",
+    "referrer",
+    "referrer_cache",
+    "referrer_shop"
+  ],
+  "columns_added": [
+    "category_lang.additional_description",
+    "customer_session.date_add",
+    "customer_session.date_upd",
+    "employee_session.date_add",
+    "employee_session.date_upd",
+    "feature_flag.stability",
+    "order_payment.id_employee",
+    "product.unit_price",
+    "product_shop.unit_price"
+  ],
+  "columns_removed": [
+    "carrier.id_tax_rules_group",
+    "orders.shipping_number",
+    "product_attribute.location",
+    "product_attribute.quantity",
+    "tab.hide_host_mode"
+  ],
+  "webservice_added": [],
+  "webservice_removed": []
+}

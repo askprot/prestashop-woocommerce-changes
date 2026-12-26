@@ -1,0 +1,483 @@
+# PrestaShop 1.7.8.11 → 8.2.8
+
+Generated from the code of both versions; see the [README](README.md) for how to read it.
+
+## Hooks removed (5)
+
+- `actionBeforeCartUpdateQty`
+- `actionGetOrderShipments`
+- `createAccount`
+- `displayAdminOrderLeft`
+- `DisplayOverrideTemplate`
+
+## Hooks no longer listed, but still fired (7)
+
+These names left the hook list or the literal calls, but a module that uses them keeps working.
+
+- `actionObjectEmployeeUpdateAfter`: built at run time by ObjectModel
+- `actionObjectOrderCarrierUpdateAfter`: built at run time by ObjectModel
+- `actionObjectOrderPaymentAddAfter`: built at run time by ObjectModel
+- `actionObjectOrderPaymentUpdateAfter`: built at run time by ObjectModel
+- `actionObjectShopAddAfter`: built at run time by ObjectModel
+- `actionObjectShopDeleteAfter`: built at run time by ObjectModel
+- `actionObjectShopUrlUpdateAfter`: built at run time by ObjectModel
+
+## Public methods removed (50)
+
+- `AdminController::renderModulesList`
+- `AdminController::setDeprecatedMedia`
+- `Carrier::getCarrierNameFromShopName`
+- `Cart::addExtraCarriers`
+- `Cart::checkDiscountValidity`
+- `Cart::deletePictureToProduct`
+- `Cart::getOrderShippingCost`
+- `Cart::getTaxesAverageUsed`
+- `Cart::replaceZeroByShopName`
+- `CartRule::checkProductRestrictions`
+- `Category::getCategoryInformations`
+- `Category::getShopID`
+- `Category::getUrlRewriteInformations`
+- `Combination::loadStockData`
+- `Configuration::getInt`
+- `FrontController::addMedia`
+- `FrontController::removeMedia`
+- `Hook::getHookAliasList`
+- `Hook::getRetroHookName`
+- `Language::installEmailsLanguagePack`
+- `Language::recurseDeleteDir`
+- `Media::getJqueryPath`
+- `Module::checkModuleFromAddonsApi`
+- `Module::deleteTrustedXmlCache`
+- `Module::generateTrustedXml`
+- `Module::isModuleTrusted`
+- `OrderHistory::getLastOrderState`
+- `Product::addAttributeCombinaison`
+- `Product::addAttributeCombinationMultiple`
+- `Product::addProductAttributeMultiple`
+- `Product::deleteAttributeCombinaison`
+- `Product::deleteAttributesImpacts`
+- `Product::getAttributeCombinaisons`
+- `Product::getAttributesImpacts`
+- `Product::getIdProductAttributesByIdAttributes`
+- `Product::reinjectQuantities`
+- `Product::updateQuantity`
+- `Shop::getTheme`
+- `Tax::getProductTaxRateViaRules`
+- `TaxRulesGroup::getTaxes`
+- `TaxRulesGroup::getTaxesRate`
+- `Tools::addonsRequest`
+- `Tools::array_replace`
+- `Tools::display404Error`
+- `Tools::getCldr`
+- `Tools::getSafeModeStatus`
+- `Tools::jsonDecode`
+- `Tools::jsonEncode`
+- `Translate::getGenericAdminTranslation`
+- `Validate::isPasswd`
+
+## Methods moved or inherited (15)
+
+- `Attribute::__construct` → `ProductAttribute::__construct`
+- `Attribute::add` → `ProductAttribute::add`
+- `Attribute::checkAttributeQty` → `ProductAttribute::checkAttributeQty`
+- `Attribute::cleanPositions` → `ProductAttribute::cleanPositions`
+- `Attribute::delete` → `ProductAttribute::delete`
+- `Attribute::getAttributeMinimalQty` → `ProductAttribute::getAttributeMinimalQty`
+- `Attribute::getAttributes` → `ProductAttribute::getAttributes`
+- `Attribute::getHigherPosition` → `ProductAttribute::getHigherPosition`
+- `Attribute::isAttribute` → `ProductAttribute::isAttribute`
+- `Attribute::isColorAttribute` → `ProductAttribute::isColorAttribute`
+- `Attribute::update` → `ProductAttribute::update`
+- `Attribute::updatePosition` → `ProductAttribute::updatePosition`
+- `Category::toggleStatus` → `ObjectModel::toggleStatus`
+- `Combination::__construct` → `ObjectModel::__construct`
+- `Tax::toggleStatus` → `ObjectModel::toggleStatus`
+
+## Method signatures changed (17)
+
+- `Customer::searchByName`
+  - before: `static searchByName($query, $limit = null)`
+  - after: `static searchByName($query, $limit = null, ?ShopConstraint $shopConstraint = null)`
+- `Image::__construct`
+  - before: `__construct($id = null, $idLang = null)`
+  - after: `__construct($id = null, $idLang = null, $id_shop = null, $translator = null)`
+- `Link::getCatImageLink`
+  - before: `getCatImageLink($name, $idCategory, $type = null)`
+  - after: `getCatImageLink($name, $idCategory, $type = null, string $extension = 'jpg')`
+- `Link::getImageLink`
+  - before: `getImageLink($name, $ids, $type = null)`
+  - after: `getImageLink($name, $ids, $type = null, string $extension = 'jpg')`
+- `Link::getManufacturerImageLink`
+  - before: `getManufacturerImageLink($idManufacturer, $type = null)`
+  - after: `getManufacturerImageLink($idManufacturer, $type = null, string $extension = 'jpg')`
+- `Link::getStoreImageLink`
+  - before: `getStoreImageLink($name, $idStore, $type = null)`
+  - after: `getStoreImageLink($name, $idStore, $type = null, string $extension = 'jpg')`
+- `Link::getSupplierImageLink`
+  - before: `getSupplierImageLink($idSupplier, $type = null)`
+  - after: `getSupplierImageLink($idSupplier, $type = null, string $extension = 'jpg')`
+- `Mail::sendMailTest`
+  - before: `static sendMailTest( $smtpChecked, $smtpServer, $content, $subject, $type, $to, $from, $smtpLogin, $smtpPassword, $smtpPort, $smtpEncryption )`
+  - after: `static sendMailTest( $smtpChecked, $smtpServer, $content, $subject, $type, $to, $from, $smtpLogin, $smtpPassword, $smtpPort, $smtpEncryption, bool $dkimEnable = false, string $dkimKey = '', string $dkimDomain = '', string $dkimSelector = '' )`
+- `Module::getModulesOnDisk`
+  - before: `static getModulesOnDisk($use_config = false, $logged_on_addons = false, $id_employee = false)`
+  - after: `static getModulesOnDisk($use_config = false, $id_employee = false)`
+- `Order::addOrderPayment`
+  - before: `addOrderPayment($amount_paid, $payment_method = null, $payment_transaction_id = null, $currency = null, $date = null, $order_invoice = null)`
+  - after: `addOrderPayment( $amount_paid, $payment_method = null, $payment_transaction_id = null, $currency = null, $date = null, $order_invoice = null, int $id_employee = null )`
+- `Product::addAttribute`
+  - before: `addAttribute( $price, $weight, $unit_impact, $ecotax, $id_images, $reference, $ean13, $default, $location = null, $upc = null, $minimal_quantity = 1, array $id_shop_list = [], $available_date = null, $quantity = 0, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null )`
+  - after: `addAttribute( $price, $weight, $unit_impact, $ecotax, $id_images, $reference, $ean13, $default, $location = null, $upc = null, $minimal_quantity = 1, array $id_shop_list = [], $available_date = null, $quantity = 0, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null, $available_now = [], $available_later = [] )`
+- `Product::addCombinationEntity`
+  - before: `addCombinationEntity( $wholesale_price, $price, $weight, $unit_impact, $ecotax, $quantity, $id_images, $reference, $id_supplier, $ean13, $default, $location = null, $upc = null, $minimal_quantity = 1, array $id_shop_list = [], $available_date = null, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null )`
+  - after: `addCombinationEntity( $wholesale_price, $price, $weight, $unit_impact, $ecotax, $quantity, $id_images, $reference, $id_supplier, $ean13, $default, $location = null, $upc = null, $minimal_quantity = 1, array $id_shop_list = [], $available_date = null, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null, $available_now = [], $available_later = [] )`
+- `Product::getPriceFromOrder`
+  - before: `static getPriceFromOrder( int $orderId, int $productId, int $combinationId, bool $withTaxes, bool $useReduction, bool $withEcoTax ): ?float`
+  - after: `static getPriceFromOrder( int $orderId, int $productId, int $combinationId, bool $withTaxes, bool $useReduction, bool $withEcoTax, int $customizationId = 0 ): ?float`
+- `Product::updateAttribute`
+  - before: `updateAttribute( $id_product_attribute, $wholesale_price, $price, $weight, $unit, $ecotax, $id_images, $reference, $ean13, $default, $location = null, $upc = null, $minimal_quantity = null, $available_date = null, $update_all_fields = true, array $id_shop_list = [], $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null )`
+  - after: `updateAttribute( $id_product_attribute, $wholesale_price, $price, $weight, $unit, $ecotax, $id_images, $reference, $ean13, $default, $location = null, $upc = null, $minimal_quantity = null, $available_date = null, $update_all_fields = true, array $id_shop_list = [], $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null, $available_now = null, $available_later = null )`
+- `Product::updateProductAttribute`
+  - before: `updateProductAttribute( $id_product_attribute, $wholesale_price, $price, $weight, $unit, $ecotax, $id_images, $reference, $id_supplier, $ean13, $default, $location, $upc, $minimal_quantity, $available_date, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null )`
+  - after: `updateProductAttribute( $id_product_attribute, $wholesale_price, $price, $weight, $unit, $ecotax, $id_images, $reference, $id_supplier, $ean13, $default, $location, $upc, $minimal_quantity, $available_date, $isbn = '', $low_stock_threshold = null, $low_stock_alert = false, $mpn = null, $available_now = null, $available_later = null )`
+- `SpecificPrice::duplicate`
+  - before: `duplicate($id_product = false)`
+  - after: `duplicate($id_product = false, array $combination_associations = []): bool`
+- `Tools::displayDate`
+  - before: `static displayDate($date, $id_lang = null, $full = false, $separator = null)`
+  - after: `static displayDate($date, $full = false)`
+
+## Methods newly deprecated (20)
+
+- `Configuration::clearConfigurationCacheForTesting`
+- `Customer::validateController`
+- `FrontController::addColorsToProductList`
+- `Product::getColorsListCacheId`
+- `SpecificPrice::setPriorities`
+- `Tools::arrayReplaceRecursive`
+- `Tools::clearColorListCache`
+- `Tools::getBrightness`
+- `Tools::getBytes`
+- `Tools::getDescriptionClean`
+- `Tools::isBright`
+- `Tools::link_rewrite`
+- `Tools::redirectLink`
+- `Tools::safePostVars`
+- `Tools::stripslashes`
+- `Translate::getAdminTranslation`
+- `Validate::isAnything`
+- `Validate::isIp2Long`
+- `Validate::isPasswdAdmin`
+- `Validate::isPlaintextPassword`
+
+## Tables removed (4)
+
+- `attribute_impact`
+- `referrer`
+- `referrer_cache`
+- `referrer_shop`
+
+## Columns removed (5)
+
+- `carrier.id_tax_rules_group`
+- `orders.shipping_number`
+- `product_attribute.location`
+- `product_attribute.quantity`
+- `tab.hide_host_mode`
+
+## Hooks added (222)
+
+Marked *listed*: in the shop's hook list, but not called by a literal name, so it may have fired before without being listed.
+
+- `actionAdminBreadcrumbModifier`
+- `actionAdminMenuTabsModifier`
+- `actionAdminSecurityControllerPostProcessBefore`
+- `actionAdminSecurityControllerPostProcessGeneralBefore` *listed*
+- `actionAfterCreateAttributeFormHandler` *listed*
+- `actionAfterCreateAttributeGroupFormHandler` *listed*
+- `actionAfterCreateCartSummaryFormHandler` *listed*
+- `actionAfterCreateCategoryTreeSelectorFormHandler` *listed*
+- `actionAfterCreateCombinationListFormHandler` *listed*
+- `actionAfterCreateCountryFormHandler` *listed*
+- `actionAfterCreateCreateProductFormHandler` *listed*
+- `actionAfterCreateOrderReturnFormHandler` *listed*
+- `actionAfterCreateProductImageFormHandler` *listed*
+- `actionAfterCreateProductShopsFormHandler` *listed*
+- `actionAfterCreateSearchEngineFormHandler` *listed*
+- `actionAfterCreateStateFormHandler` *listed*
+- `actionAfterCreateTaxRulesGroupFormHandler` *listed*
+- `actionAfterLoadRoutes`
+- `actionAfterUpdateAttributeFormHandler` *listed*
+- `actionAfterUpdateAttributeGroupFormHandler` *listed*
+- `actionAfterUpdateCategoryTreeSelectorFormHandler` *listed*
+- `actionAfterUpdateCombinationListFormHandler` *listed*
+- `actionAfterUpdateCountryFormHandler` *listed*
+- `actionAfterUpdateCreateProductFormHandler` *listed*
+- `actionAfterUpdateOrderReturnFormHandler` *listed*
+- `actionAfterUpdateProductShopsFormHandler` *listed*
+- `actionAfterUpdateSearchEngineFormHandler` *listed*
+- `actionAfterUpdateStateFormHandler` *listed*
+- `actionAfterUpdateTaxRulesGroupFormHandler` *listed*
+- `actionAttachmentFormDataProviderData` *listed*
+- `actionAttachmentFormDataProviderDefaultData` *listed*
+- `actionAttributeFormBuilderModifier` *listed*
+- `actionAttributeFormDataProviderData` *listed*
+- `actionAttributeGroupFormBuilderModifier` *listed*
+- `actionAttributeGroupFormDataProviderData` *listed*
+- `actionBeforeCreateCartSummaryFormHandler` *listed*
+- `actionBeforeCreateCategoryTreeSelectorFormHandler` *listed*
+- `actionBeforeCreateCombinationListFormHandler` *listed*
+- `actionBeforeCreateCountryFormHandler` *listed*
+- `actionBeforeCreateCreateProductFormHandler` *listed*
+- `actionBeforeCreateOrderReturnFormHandler` *listed*
+- `actionBeforeCreateProductImageFormHandler` *listed*
+- `actionBeforeCreateProductShopsFormHandler` *listed*
+- `actionBeforeCreateSearchEngineFormHandler` *listed*
+- `actionBeforeCreateStateFormHandler` *listed*
+- `actionBeforeCreateTaxRulesGroupFormHandler` *listed*
+- `actionBeforeDisableMobileModule` *listed*
+- `actionBeforeDisableModule` *listed*
+- `actionBeforeEnableMobileModule` *listed*
+- `actionBeforeEnableModule` *listed*
+- `actionBeforeInstallModule` *listed*
+- `actionBeforePostInstallModule` *listed*
+- `actionBeforeResetModule` *listed*
+- `actionBeforeUninstallModule` *listed*
+- `actionBeforeUpdateCategoryTreeSelectorFormHandler` *listed*
+- `actionBeforeUpdateCombinationListFormHandler` *listed*
+- `actionBeforeUpdateCountryFormHandler` *listed*
+- `actionBeforeUpdateCreateProductFormHandler` *listed*
+- `actionBeforeUpdateOrderReturnFormHandler` *listed*
+- `actionBeforeUpdateProductImageFormHandler` *listed*
+- `actionBeforeUpdateProductShopsFormHandler` *listed*
+- `actionBeforeUpdateSearchEngineFormHandler` *listed*
+- `actionBeforeUpdateStateFormHandler` *listed*
+- `actionBeforeUpdateTaxRulesGroupFormHandler` *listed*
+- `actionBeforeUpgradeModule` *listed*
+- `actionCatalogPriceRuleFormDataProviderData` *listed*
+- `actionCatalogPriceRuleFormDataProviderDefaultData` *listed*
+- `actionCategoryFormDataProviderData` *listed*
+- `actionCategoryFormDataProviderDefaultData` *listed*
+- `actionCategoryTreeSelectorFormBuilderModifier` *listed*
+- `actionCategoryTreeSelectorFormDataProviderData` *listed*
+- `actionCategoryTreeSelectorFormDataProviderDefaultData` *listed*
+- `actionCmsPageCategoryFormDataProviderData` *listed*
+- `actionCmsPageCategoryFormDataProviderDefaultData` *listed*
+- `actionCmsPageFormDataProviderData` *listed*
+- `actionCmsPageFormDataProviderDefaultData` *listed*
+- `actionCombinationListFormBuilderModifier` *listed*
+- `actionCombinationListFormDataProviderData` *listed*
+- `actionCombinationListFormDataProviderDefaultData` *listed*
+- `actionContactFormDataProviderData` *listed*
+- `actionContactFormDataProviderDefaultData` *listed*
+- `actionCountryFormBuilderModifier` *listed*
+- `actionCountryFormDataProviderData` *listed*
+- `actionCountryFormDataProviderDefaultData` *listed*
+- `actionCountryGridDataModifier` *listed*
+- `actionCountryGridDefinitionModifier` *listed*
+- `actionCountryGridFilterFormModifier` *listed*
+- `actionCountryGridPresenterModifier` *listed*
+- `actionCountryGridQueryBuilderModifier` *listed*
+- `actionCreateProductFormBuilderModifier` *listed*
+- `actionCreateProductFormDataProviderData` *listed*
+- `actionCreateProductFormDataProviderDefaultData` *listed*
+- `actionCurrencyFormDataProviderData` *listed*
+- `actionCurrencyFormDataProviderDefaultData` *listed*
+- `actionCustomerFormDataProviderData` *listed*
+- `actionCustomerFormDataProviderDefaultData` *listed*
+- `actionCustomerThreadGridDataModifier` *listed*
+- `actionCustomerThreadGridDefinitionModifier` *listed*
+- `actionCustomerThreadGridFilterFormModifier` *listed*
+- `actionCustomerThreadGridPresenterModifier` *listed*
+- `actionCustomerThreadGridQueryBuilderModifier` *listed*
+- `actionDuplicateCartData`
+- `actionEmployeeFormDataProviderData` *listed*
+- `actionEmployeeFormDataProviderDefaultData` *listed*
+- `actionFacetedSearchCacheKeyGeneration`
+- `actionFacetedSearchFilters`
+- `actionFacetedSearchSetSupportedControllers`
+- `actionFeatureFlagBetaForm` *listed*
+- `actionFeatureFlagBetaSave` *listed*
+- `actionFeatureFlagStableForm` *listed*
+- `actionFeatureFlagStableSave` *listed*
+- `actionFeatureFormDataProviderData` *listed*
+- `actionFeatureFormDataProviderDefaultData` *listed*
+- `actionFilterDeliveryOptionList`
+- `actionFrontControllerSetVariablesBefore`
+- `actionGenerateDocumentReference`
+- `actionGetAdminToolbarButtons`
+- `actionGetAlternativeSearchPanels`
+- `actionLanguageFormDataProviderData` *listed*
+- `actionLanguageFormDataProviderDefaultData` *listed*
+- `actionLanguageLinkParameters`
+- `actionListModules` *listed*
+- `actionLoggerLogMessage`
+- `actionManufacturerFormDataProviderData` *listed*
+- `actionManufacturerFormDataProviderDefaultData` *listed*
+- `actionMetaFormDataProviderData` *listed*
+- `actionMetaFormDataProviderDefaultData` *listed*
+- `actionModifyFrontendSitemap`
+- `actionModuleMailAlertSendCustomer`
+- `actionObjectDuplicateAfter`
+- `actionObjectSpecificPriceCoreAddAfter` *listed*
+- `actionObjectSpecificPriceCoreDeleteAfter` *listed*
+- `actionObjectSpecificPriceCoreUpdateAfter` *listed*
+- `actionOrderHasBeenDelivered`
+- `actionOrderHasBeenShipped`
+- `actionOrderMessageFormDataProviderData` *listed*
+- `actionOrderMessageFormDataProviderDefaultData` *listed*
+- `actionOrderReturnFormBuilderModifier` *listed*
+- `actionOrderReturnFormDataProviderData` *listed*
+- `actionOrderReturnFormDataProviderDefaultData` *listed*
+- `actionOrderReturnStateFormDataProviderData` *listed*
+- `actionOrderReturnStateFormDataProviderDefaultData` *listed*
+- `actionOrderStateFormDataProviderData` *listed*
+- `actionOrderStateFormDataProviderDefaultData` *listed*
+- `actionPaymentModuleProductVarTplAfter`
+- `actionPresentPaymentOptions`
+- `actionProductGetAttributesGroupsAfter`
+- `actionProductGetAttributesGroupsBefore`
+- `actionProductGridDataModifier` *listed*
+- `actionProductGridDefinitionModifier` *listed*
+- `actionProductGridFilterFormModifier` *listed*
+- `actionProductGridPresenterModifier` *listed*
+- `actionProductGridQueryBuilderModifier` *listed*
+- `actionProductImageFormBuilderModifier` *listed*
+- `actionProductImageFormDataProviderData` *listed*
+- `actionProductImageFormDataProviderDefaultData` *listed*
+- `actionProductPriceCalculation`
+- `actionProductShopsFormBuilderModifier` *listed*
+- `actionProductShopsFormDataProviderData` *listed*
+- `actionProductShopsFormDataProviderDefaultData` *listed*
+- `actionProfileFormDataProviderData` *listed*
+- `actionProfileFormDataProviderDefaultData` *listed*
+- `actionRootCategoryFormDataProviderData` *listed*
+- `actionRootCategoryFormDataProviderDefaultData` *listed*
+- `actionSearchEngineFormBuilderModifier` *listed*
+- `actionSearchEngineFormDataProviderData` *listed*
+- `actionSearchEngineFormDataProviderDefaultData` *listed*
+- `actionSearchEngineGridDataModifier` *listed*
+- `actionSearchEngineGridDefinitionModifier` *listed*
+- `actionSearchEngineGridFilterFormModifier` *listed*
+- `actionSearchEngineGridPresenterModifier` *listed*
+- `actionSearchEngineGridQueryBuilderModifier` *listed*
+- `actionSecurityPageGeneralForm` *listed*
+- `actionSecurityPageGeneralSave` *listed*
+- `actionSecurityPagePasswordPolicyForm` *listed*
+- `actionSecurityPagePasswordPolicySave` *listed*
+- `actionSecuritySessionCustomerGridDataModifier` *listed*
+- `actionSecuritySessionCustomerGridDefinitionModifier` *listed*
+- `actionSecuritySessionCustomerGridFilterFormModifier` *listed*
+- `actionSecuritySessionCustomerGridPresenterModifier` *listed*
+- `actionSecuritySessionCustomerGridQueryBuilderModifier` *listed*
+- `actionSecuritySessionEmployeeGridDataModifier` *listed*
+- `actionSecuritySessionEmployeeGridDefinitionModifier` *listed*
+- `actionSecuritySessionEmployeeGridFilterFormModifier` *listed*
+- `actionSecuritySessionEmployeeGridPresenterModifier` *listed*
+- `actionSecuritySessionEmployeeGridQueryBuilderModifier` *listed*
+- `actionSqlRequestFormDataProviderData` *listed*
+- `actionSqlRequestFormDataProviderDefaultData` *listed*
+- `actionStateFormBuilderModifier` *listed*
+- `actionStateFormDataProviderData` *listed*
+- `actionStateFormDataProviderDefaultData` *listed*
+- `actionStateGridDataModifier` *listed*
+- `actionStateGridDefinitionModifier` *listed*
+- `actionStateGridFilterFormModifier` *listed*
+- `actionStateGridPresenterModifier` *listed*
+- `actionStateGridQueryBuilderModifier` *listed*
+- `actionTaxFormDataProviderData` *listed*
+- `actionTaxFormDataProviderDefaultData` *listed*
+- `actionTaxRulesGroupFormBuilderModifier` *listed*
+- `actionTaxRulesGroupFormDataProviderData` *listed*
+- `actionTaxRulesGroupFormDataProviderDefaultData` *listed*
+- `actionTitleGridDataModifier` *listed*
+- `actionTitleGridDefinitionModifier` *listed*
+- `actionTitleGridFilterFormModifier` *listed*
+- `actionTitleGridPresenterModifier` *listed*
+- `actionTitleGridQueryBuilderModifier` *listed*
+- `actionValidateOrderAfter`
+- `actionWebserviceKeyFormDataProviderData` *listed*
+- `actionWebserviceKeyFormDataProviderDefaultData` *listed*
+- `actionZoneFormDataProviderData` *listed*
+- `actionZoneFormDataProviderDefaultData` *listed*
+- `adaptImageLink`
+- `dashboardZoneThree`
+- `displayAddressSelectorBottom`
+- `displayAdminThemesListAfter`
+- `displayBackOfficeEmployeeMenu`
+- `displayCartExtraProductInfo` *listed*
+- `displayCheckoutBeforeConfirmation`
+- `displayCustomerAccountTop` *listed*
+- `displayEmptyModuleCategoryExtraMessage`
+- `displayModuleConfigureExtraButtons` *listed*
+- `overrideImageLink`
+
+## Public methods added (49)
+
+- `CartRule::getAllCustomerCartRules`
+- `Category::getParentId`
+- `Category::resetStaticCache`
+- `Configuration::deleteById`
+- `Configuration::deleteFromGivenContext`
+- `Configuration::getIdByNameFromGivenContext`
+- `Configuration::resetStaticCache`
+- `Controller::isMultistoreEnabled`
+- `Currency::getDefaultCurrencyId`
+- `Customer::resetStaticCache`
+- `DbQuery::getQuery`
+- `FrontController::getCoreJsPublicPath`
+- `Hook::disableHooksForModule`
+- `Image::associateTo`
+- `Language::resetStaticCache`
+- `Module::hasShopAssociations`
+- `Module::postInstall`
+- `Module::resetStaticCache`
+- `ObjectModel::getShopId`
+- `Order::getShippingNumber`
+- `Product::deleteCarrierRestrictions`
+- `ProductAttribute::__construct`
+- `ProductAttribute::add`
+- `ProductAttribute::checkAttributeQty`
+- `ProductAttribute::cleanPositions`
+- `ProductAttribute::delete`
+- `ProductAttribute::getAttributeMinimalQty`
+- `ProductAttribute::getAttributes`
+- `ProductAttribute::getHigherPosition`
+- `ProductAttribute::isAttribute`
+- `ProductAttribute::isColorAttribute`
+- `ProductAttribute::update`
+- `ProductAttribute::updatePosition`
+- `Shop::resetStaticCache`
+- `SpecificPrice::resetStaticCache`
+- `Tab::resetTabCache`
+- `Tools::arrayInsertElementAfterKey`
+- `Tools::copyFromUntrustedSource`
+- `Tools::getCountryIsoCodeFromHeader`
+- `Tools::getCurrentUrl`
+- `Tools::isAllowedToBypassMaintenance`
+- `Tools::isCountryFromBrowserAvailable`
+- `Tools::isPublicIp`
+- `Tools::isUntrustedUrlSchemeAllowed`
+- `Tools::resolvePublicIps`
+- `Validate::isAcceptablePasswordLength`
+- `Validate::isAcceptablePasswordScore`
+- `Validate::isPositiveInt`
+- `Validate::isValidObjectClassName`
+
+## Tables added (3)
+
+- `api_access`
+- `authorized_application`
+- `product_attribute_lang`
+
+## Columns added (9)
+
+- `category_lang.additional_description`
+- `customer_session.date_add`
+- `customer_session.date_upd`
+- `employee_session.date_add`
+- `employee_session.date_upd`
+- `feature_flag.stability`
+- `order_payment.id_employee`
+- `product.unit_price`
+- `product_shop.unit_price`

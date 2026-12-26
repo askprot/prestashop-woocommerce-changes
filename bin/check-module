@@ -1,0 +1,82 @@
+#!/usr/bin/env php
+<?php
+/*
+ * Looks for names in a module or plugin that a newer platform version no longer has.
+ *
+ *   bin/check-module <directory> <change set>     e.g. bin/check-module ~/mymodule prestashop-8-to-9
+ *
+ * It matches names in the source, it does not run anything. A dynamic call ($order->getDiscounts()) is reported as
+ * "maybe", because the class of the object is not known. Exit code: 0 nothing found, 1 something to look at, 2 wrong use.
+ */
+declare(strict_types=1);
+
+$data = dirname(__DIR__) . '/data';
+[, $directory, $set] = array_pad($argv, 3, '');
+if (!is_dir($directory) || 1 !== preg_match('/\A[a-z0-9.-]+\z/', $set) || !is_file("$data/$set.json")) {
+    fwrite(STDERR, "Usage: bin/check-module <directory> <change set>\nChange sets: " . implode(', ', array_map(static function (string $f): string { return basename($f, '.json'); }, glob("$data/*.json") ?: [])) . "\n");
+    exit(2);
+}
+$changes = json_decode((string) file_get_contents("$data/$set.json"), true);
+
+$hooks = array_fill_keys(array_map('strtolower', array_column($changes['hooks_removed'], 'hook')), true);
+$static = $dynamic = [];
+foreach ($changes['methods_removed'] as $method) {
+    [$class, $name] = explode('::', $method);
+    $static[strtolower($method)] = $method;
+    $dynamic[strtolower($name)][] = $class;
+}
+foreach ($changes['methods_moved'] as $moved) {
+    // Only a renamed class breaks a caller; an inherited method still answers under the old name.
+    if (0 === strpos($moved['method'], 'Attribute::')) {
+        $static[strtolower($moved['method'])] = $moved['method'] . ', now ' . $moved['now'];
+    }
+}
+$functions = array_fill_keys(array_map('strtolower', $changes['functions_removed'] ?? []), true);
+
+$found = 0;
+$report = static function (string $file, int $line, string $level, string $what) use (&$found, $directory): void {
+    ++$found;
+    printf("%s:%d  %s  %s\n", substr($file, strlen(rtrim($directory, '/')) + 1), $line, $level, $what);
+};
+$files = new RecursiveIteratorIterator(new RecursiveCallbackFilterIterator(
+    new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS),
+    static function (SplFileInfo $f): bool { return !$f->isDir() || !in_array($f->getFilename(), ['vendor', 'node_modules', '.git'], true); }
+));
+foreach ($files as $file) {
+    if (!in_array($file->getExtension(), ['php', 'tpl', 'twig'], true)) {
+        continue;
+    }
+    $path = $file->getPathname();
+    foreach (file($path) ?: [] as $i => $text) {
+        $line = $i + 1;
+        preg_match_all('/([\'"])([a-zA-Z_][a-zA-Z0-9_]*)\1|function\s+hook([a-zA-Z0-9_]+)/', $text, $m, PREG_SET_ORDER);
+        foreach ($m as $match) {
+            $name = isset($match[3]) ? $match[3] : $match[2];
+            if (isset($hooks[strtolower($name)])) {
+                $report($path, $line, 'hook  ', $name);
+            }
+        }
+        preg_match_all('/([a-zA-Z_][a-zA-Z0-9_]*)::([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/', $text, $m, PREG_SET_ORDER);
+        foreach ($m as $match) {
+            if (isset($static[$key = strtolower($match[1] . '::' . $match[2])])) {
+                $report($path, $line, 'method', $static[$key]);
+            }
+        }
+        preg_match_all('/->([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/', $text, $m);
+        foreach ($m[1] as $name) {
+            if (isset($dynamic[strtolower($name)])) {
+                $report($path, $line, 'maybe ', $name . '() was removed from ' . implode(', ', $dynamic[strtolower($name)]));
+            }
+        }
+        if ([] !== $functions) {
+            preg_match_all('/(?<![>:\w])([a-z_][a-z0-9_]*)\s*\(/i', $text, $m);
+            foreach ($m[1] as $name) {
+                if (isset($functions[strtolower($name)])) {
+                    $report($path, $line, 'function', $name);
+                }
+            }
+        }
+    }
+}
+echo 0 === $found ? "Nothing found.\n" : "$found to look at.\n";
+exit(0 === $found ? 0 : 1);
