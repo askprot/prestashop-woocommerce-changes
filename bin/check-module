@@ -7,13 +7,16 @@
  *
  * It matches names in the source, it does not run anything. A dynamic call ($order->getDiscounts()) is reported as
  * "maybe", because the class of the object is not known. Exit code: 0 nothing found, 1 something to look at, 2 wrong use.
+ *
+ * With --github as the third argument it prints GitHub annotations, and a "maybe" alone does not fail the check.
  */
 declare(strict_types=1);
 
 $data = dirname(__DIR__) . '/data';
-[, $directory, $set] = array_pad($argv, 3, '');
-if (!is_dir($directory) || 1 !== preg_match('/\A[a-z0-9.-]+\z/', $set) || !is_file("$data/$set.json")) {
-    fwrite(STDERR, "Usage: bin/check-module <directory> <change set>\nChange sets: " . implode(', ', array_map(static function (string $f): string { return basename($f, '.json'); }, glob("$data/*.json") ?: [])) . "\n");
+[, $directory, $set, $option] = array_pad($argv, 4, '');
+$github = '--github' === $option;
+if (('' !== $option && !$github) || !is_dir($directory) || 1 !== preg_match('/\A[a-z0-9.-]+\z/', $set) || !is_file("$data/$set.json")) {
+    fwrite(STDERR, "Usage: bin/check-module <directory> <change set> [--github]\nChange sets: " . implode(', ', array_map(static function (string $f): string { return basename($f, '.json'); }, glob("$data/*.json") ?: [])) . "\n");
     exit(2);
 }
 $changes = json_decode((string) file_get_contents("$data/$set.json"), true);
@@ -33,9 +36,17 @@ foreach ($changes['methods_moved'] as $moved) {
 }
 $functions = array_fill_keys(array_map('strtolower', $changes['functions_removed'] ?? []), true);
 
-$found = 0;
-$report = static function (string $file, int $line, string $level, string $what) use (&$found, $directory): void {
+$found = $certain = 0;
+$report = static function (string $file, int $line, string $level, string $what) use (&$found, &$certain, $directory, $github): void {
     ++$found;
+    $isMaybe = 'maybe ' === $level;
+    $certain += $isMaybe ? 0 : 1;
+    if ($github) {
+        $annotated = strtr(0 === strpos($file, './') ? substr($file, 2) : $file, ['%' => '%25', "\r" => '%0D', "\n" => '%0A', ':' => '%3A', ',' => '%2C']);
+        printf("::%s file=%s,line=%d::%s %s\n", $isMaybe ? 'notice' : 'warning', $annotated, $line, trim($level), $what);
+
+        return;
+    }
     printf("%s:%d  %s  %s\n", substr($file, strlen(rtrim($directory, '/')) + 1), $line, $level, $what);
 };
 $files = new RecursiveIteratorIterator(new RecursiveCallbackFilterIterator(
@@ -79,4 +90,4 @@ foreach ($files as $file) {
     }
 }
 echo 0 === $found ? "Nothing found.\n" : "$found to look at.\n";
-exit(0 === $found ? 0 : 1);
+exit(0 === ($github ? $certain : $found) ? 0 : 1);

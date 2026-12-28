@@ -1,0 +1,29 @@
+name: PrestaShop and WooCommerce removed names check
+description: Finds hooks and methods in a module or plugin that PrestaShop 8, PrestaShop 9 or WooCommerce 11 no longer has.
+author: AskProt
+branding:
+  icon: search
+  color: green
+inputs:
+  changes:
+    description: Change set, for example prestashop-8-to-9, prestashop-1.7.8-to-8 or woocommerce-10-to-11
+    required: true
+  path:
+    description: Directory of the module or plugin
+    default: .
+  fail:
+    description: Fail the job when a removed name is found (true or false)
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CHECK_CHANGES: ${{ inputs.changes }}
+        CHECK_PATH: ${{ inputs.path }}
+        CHECK_FAIL: ${{ inputs.fail }}
+      run: |
+        status=0
+        php "$GITHUB_ACTION_PATH/bin/check-module" "$CHECK_PATH" "$CHECK_CHANGES" --github || status=$?
+        if [ "$status" -eq 1 ] && [ "$CHECK_FAIL" = false ]; then status=0; fi
+        exit "$status"

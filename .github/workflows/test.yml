@@ -1,0 +1,24 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: tests/run.sh
+      - name: The action reports without failing
+        uses: ./
+        with:
+          changes: prestashop-8-to-9
+          path: tests/sample-module
+          fail: false
+      - name: The action fails on a removed name
+        id: strict
+        continue-on-error: true
+        uses: ./
+        with:
+          changes: prestashop-8-to-9
+          path: tests/sample-module
+      - run: test "${{ steps.strict.outcome }}" = failure
